@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Asignar Puesto de Votación{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:600px; margin:0 auto;">
+  <h2 class="card-title">📍 Asignar Puesto de Votación</h2>
+  <p class="card-subtitle">Ingresa tu documento y elige manualmente tu lugar de votación.</p>
+
+  <form method="POST" action="{{ url_for('puesto_manual') }}">
+    <div class="form-group">
+      <label for="documento">Número de Documento *</label>
+      <input type="text" id="documento" name="documento"
+             placeholder="Ej: 1032456789" maxlength="15" required>
+    </div>
+
+    <div class="form-group">
+      <label for="lugar_votacion">Nombre de la Institución *</label>
+      <input type="text" id="lugar_votacion" name="lugar_votacion"
+             placeholder="Ej: Colegio Nacional Simón Bolívar" maxlength="150" required>
+    </div>
+
+    <div class="form-group">
+      <label for="direccion">Dirección *</label>
+      <input type="text" id="direccion" name="direccion"
+             placeholder="Ej: Cra 12 # 45 - 67" maxlength="150" required>
+    </div>
+
+    <div class="form-group">
+      <label for="mesa">Mesa *</label>
+      <input type="text" id="mesa" name="mesa"
+             placeholder="Ej: Mesa 5" maxlength="10" required>
+    </div>
+
+    <div class="form-group">
+      <label for="zona">Zona *</label>
+      <input type="text" id="zona" name="zona"
+             placeholder="Ej: Zona 3" maxlength="50" required>
+    </div>
+
+    <div style="display:flex; gap:12px; margin-top:10px;">
+      <button type="submit" class="btn btn-primary">💾 Guardar</button>
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">← Volver</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

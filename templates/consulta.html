@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Consultar Puesto{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:500px; margin:0 auto;">
+  <h2 class="card-title">🔍 Consultar Puesto de Votación</h2>
+  <p class="card-subtitle">Ingresa tu número de documento de identidad para conocer tu lugar de votación.</p>
+
+  <form method="POST" action="{{ url_for('consulta') }}">
+    <div class="form-group">
+      <label for="documento">Número de Documento</label>
+      <input type="text" id="documento" name="documento"
+             placeholder="Ej: 1032456789" maxlength="15" required autofocus>
+    </div>
+
+    <div style="display:flex; gap:12px; margin-top:10px;">
+      <button type="submit" class="btn btn-primary">🔍 Consultar</button>
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">← Volver</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

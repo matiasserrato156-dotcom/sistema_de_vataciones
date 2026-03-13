@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2 class="card-title">Bienvenido al Sistema de Votaciones</h2>
+  <p class="card-subtitle">
+    Plataforma oficial para registrar ciudadanos y consultar su lugar de votación
+    para las elecciones de Cámara de Representantes y Senado de la República.
+  </p>
+
+  <div class="hero-grid">
+    <a href="{{ url_for('registro') }}" class="hero-btn">
+      <div class="icon">📋</div>
+      <strong>Registrar Ciudadano</strong>
+      <span>Ingresa los datos de un nuevo ciudadano al sistema.</span>
+    </a>
+
+    <a href="{{ url_for('consulta') }}" class="hero-btn">
+      <div class="icon">🔍</div>
+      <strong>Consultar Puesto</strong>
+      <span>Averigua dónde y en qué mesa votar ingresando tu documento.</span>
+    </a>
+
+    <a href="{{ url_for('listar') }}" class="hero-btn">
+      <div class="icon">👥</div>
+      <strong>Ver Ciudadanos</strong>
+      <span>Listado completo de ciudadanos registrados en el sistema.</span>
+    </a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Registrar Ciudadano{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:600px; margin:0 auto;">
+  <h2 class="card-title">📋 Registrar Ciudadano</h2>
+  <p class="card-subtitle">Complete los datos del ciudadano. El documento de identidad es obligatorio.</p>
+
+  <form method="POST" action="{{ url_for('registro') }}">
+    <div class="form-group">
+      <label for="documento">Número de Documento *</label>
+      <input type="text" id="documento" name="documento"
+             placeholder="Ej: 1032456789" maxlength="15" required>
+    </div>
+
+    <div class="form-group">
+      <label for="nombre">Nombre Completo *</label>
+      <input type="text" id="nombre" name="nombre"
+             placeholder="Ej: Ana María Torres" maxlength="100" required>
+    </div>
+
+    <div class="form-group">
+      <label for="ciudad">Ciudad</label>
+      <input type="text" id="ciudad" name="ciudad"
+             placeholder="Ej: Bogotá" maxlength="100">
+    </div>
+
+    <div class="form-group">
+      <label for="telefono">Teléfono</label>
+      <input type="text" id="telefono" name="telefono"
+             placeholder="Ej: 3101234567" maxlength="20">
+    </div>
+
+    <div style="display:flex; gap:12px; margin-top:10px;">
+      <button type="submit" class="btn btn-primary">✅ Registrar</button>
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">← Volver</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

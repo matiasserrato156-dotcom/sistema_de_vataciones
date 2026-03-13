@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Ciudadanos Registrados{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2 class="card-title">
+    👥 Ciudadanos Registrados
+    <span class="count-badge">{{ ciudadanos|length }}</span>
+  </h2>
+  <p class="card-subtitle">Listado completo de ciudadanos en el sistema.</p>
+
+  {% if ciudadanos %}
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Documento</th>
+          <th>Nombre</th>
+          <th>Ciudad</th>
+          <th>Teléfono</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in ciudadanos %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><strong>{{ c.documento }}</strong></td>
+          <td>{{ c.nombre }}</td>
+          <td>{{ c.ciudad or '–' }}</td>
+          <td>{{ c.telefono or '–' }}</td>
+          <td>
+            <a href="{{ url_for('resultado', documento=c.documento) }}"
+               class="btn btn-primary" style="padding:6px 14px; font-size:.8rem;">
+              🔍 Ver Puesto
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p style="color:#64748b; text-align:center; padding:30px;">
+    No hay ciudadanos registrados aún.
+    <a href="{{ url_for('registro') }}">Registra el primero →</a>
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

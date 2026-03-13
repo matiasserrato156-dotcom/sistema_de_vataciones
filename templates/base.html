@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Sistema de Votaciones{% endblock %} | SENA ADSO</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+
+  
+  <div class="tricolor"></div>
+
+  
+  <header class="header-registraduria">
+    <div class="header-top">
+      <img src="{{ url_for('static', filename='img/registraduria_logo.jpg') }}"
+           alt="Registraduría Nacional del Estado Civil"
+           class="logo-registraduria">
+      <div class="header-title">
+        <h1>Sistema de Consulta de Puestos de Votación</h1>
+        <p>República de Colombia &nbsp;|&nbsp; Organización Electoral</p>
+      </div>
+      <img src="{{ url_for('static', filename='img/registraduria_logo.jpg') }}"
+           alt="Registraduría Nacional del Estado Civil"
+           class="logo-registraduria">
+    </div>
+  </header>
+
+  
+  <nav>
+    <a href="{{ url_for('index') }}" class="nav-logo">
+      <div class="escudo">🗳️</div>
+      <span>VotaFácil</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('index') }}">Inicio</a></li>
+      <li><a href="{{ url_for('registro') }}">Registrar</a></li>
+      <li><a href="{{ url_for('consulta') }}">Consultar</a></li>
+      <li><a href="{{ url_for('puesto_manual') }}">Asignar Puesto</a></li>
+      <li><a href="{{ url_for('listar') }}">Ciudadanos</a></li>
+    </ul>
+  </nav>
+
+  
+  <div class="banner-container">
+    <img src="{{ url_for('static', filename='img/votacion_banner.jpg') }}"
+         alt="Consulta de Puestos de Votación"
+         class="banner-votacion">
+    <div class="banner-overlay">
+      <h2>Consulta tu Puesto de Votación</h2>
+      <p>Elecciones Cámara de Representantes &amp; Senado</p>
+    </div>
+  </div>
+
+  
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for cat, msg in messages %}
+          <div class="alert alert-{{ cat }}">
+            {% if cat == 'success' %}✅{% elif cat == 'error' %}❌{% else %}⚠️{% endif %}
+            {{ msg }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  
+  <footer>
+    <p>SENA – Análisis y Desarrollo de Software <span>ADSO</span></p>
+    <p>Sistema de Consulta de Puestos de Votación &copy; 2025</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

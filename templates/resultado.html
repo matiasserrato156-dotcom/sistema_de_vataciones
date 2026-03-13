@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Resultado de Consulta{% endblock %}
+
+{% block content %}
+{% if ciudadano %}
+  <div class="card resultado-card">
+    <h2 class="card-title">✅ Información Encontrada</h2>
+    <p class="card-subtitle">Datos del ciudadano y su lugar de votación asignado.</p>
+
+    <div class="resultado-grid">
+      <div class="resultado-item">
+        <label>Documento</label>
+        <p>{{ ciudadano.documento }}</p>
+      </div>
+      <div class="resultado-item">
+        <label>Nombre</label>
+        <p>{{ ciudadano.nombre }}</p>
+      </div>
+      <div class="resultado-item">
+        <label>Ciudad</label>
+        <p>{{ ciudadano.ciudad or 'No registrada' }}</p>
+      </div>
+      <div class="resultado-item">
+        <label>Teléfono</label>
+        <p>{{ ciudadano.telefono or 'No registrado' }}</p>
+      </div>
+    </div>
+  </div>
+
+  {% if puesto %}
+  <div class="card resultado-card" style="border-left-color: var(--azul);">
+    <h2 class="card-title">🗳️ Puesto de Votación</h2>
+    <div class="resultado-grid">
+      <div class="resultado-item">
+        <label>Lugar de Votación</label>
+        <p>{{ puesto.lugar_votacion }}</p>
+      </div>
+      <div class="resultado-item">
+        <label>Dirección</label>
+        <p>{{ puesto.direccion }}</p>
+      </div>
+      <div class="resultado-item">
+        <label>Mesa Asignada</label>
+        <p><span class="badge-mesa">{{ puesto.mesa }}</span></p>
+      </div>
+      <div class="resultado-item">
+        <label>Zona Electoral</label>
+        <p>{{ puesto.zona }}</p>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="card">
+    <p style="color:var(--rojo); font-weight:600;">
+      ⚠️ El ciudadano está registrado pero aún no tiene puesto de votación asignado.
+    </p>
+  </div>
+  {% endif %}
+
+{% else %}
+  <div class="card not-found">
+    <div class="icon">❌</div>
+    <h2 class="card-title">Ciudadano No Encontrado</h2>
+    <p style="color:#64748b; margin:12px 0 24px;">
+      No se encontró ningún ciudadano con el documento <strong>{{ documento }}</strong>.
+    </p>
+    <a href="{{ url_for('registro') }}" class="btn btn-primary">📋 Registrar ahora</a>
+  </div>
+{% endif %}
+
+<div style="margin-top:8px;">
+  <a href="{{ url_for('consulta') }}" class="btn btn-secondary">← Nueva Consulta</a>
+  &nbsp;
+  <a href="{{ url_for('index') }}" class="btn btn-secondary">🏠 Inicio</a>
+</div>
+{% endblock %}
