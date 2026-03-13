@@ -6,6 +6,8 @@ from config import DB_CONFIG
 app = Flask(__name__)
 app.secret_key = 'votaciones_sena_adso_2025'
 
+
+
 def get_connection():
     return mysql.connector.connect(**DB_CONFIG)
 
